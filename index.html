@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>selamat capping day sayangku</title>
+
+<style>
+*{
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+}
+
+body{
+	height:100vh;
+	width:100%;
+	background-color:#ffffff;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	flex-direction:column;
+	overflow:hidden;
+}
+
+marquee{
+	font-family:arial;
+	font-weight:bold;
+	font-size:28px;
+	width:100%;
+	color:black;
+	font-style:italic;
+	letter-spacing:4px;
+	position:relative;
+	z-index:2;
+}
+
+button{
+	position:absolute;
+	bottom:80px;
+	padding:10px 20px;
+	font-size:16px;
+	border:none;
+	border-radius:10px;
+	background-color:pink;
+	cursor:pointer;
+	font-weight:bold;
+	color:black;
+	z-index:2;
+}
+
+.love{
+	position:absolute;
+	top:-50px;
+	font-size:20px;
+	animation:jatuh linear infinite;
+	z-index:1;
+}
+
+@keyframes jatuh{
+	0%{
+		transform:translateY(-50px);
+		opacity:1;
+	}
+	100%{
+		transform:translateY(110vh);
+		opacity:0;
+	}
+}
+</style>
+
+</head>
+<body>
+
+<audio src="lagu\1.mp3" loop></audio>
+
+<marquee scrollamount="9">selamat capping day sayangku🥳.  semoga ini jadi langkah awal kamu menuju kesuksesan dan mimpi-mimpi kamu ya sayangku, aamiin 😌🤲.  ingat, perjuangan kamu sampai di titik ini itu nggak mudah, jadi tolong lebih rajin lagi ibadahnya ya supaya langkah kamu menuju mimpi kamu dipermudah sama allah 😆.  dan juga aku mau minta maaf ya sayangku karena telat ngucapin selamat capping day-nya, aku harap kamu maafin cowok yang paling sayang banget sama kamu ini 🥺👉👈.  i love you sayangku 🥺💗.</marquee>
+
+<button onclick="playMusic(this)">Putar Musik 🎵</button>
+
+<script>
+
+const lagu = document.querySelector("audio");
+
+function playMusic(btn){
+	lagu.play();
+	btn.style.display = "none";
+}
+
+document.body.addEventListener("click", function(){
+	lagu.play();
+});
+
+for(let i=0;i<50;i++){
+	let love = document.createElement("div");
+	love.className = "love";
+	love.innerHTML = "💗";
+	love.style.left = Math.random()*100 + "vw";
+	love.style.animationDuration = (3 + Math.random()*5) + "s";
+	love.style.fontSize = (15 + Math.random()*20) + "px";
+	document.body.appendChild(love);
+}
+
+</script>
+
+</body>
+</html>
